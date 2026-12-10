@@ -1,32 +1,35 @@
-# OPEE — site da Organização de Preservação de Espaços Verdes Escolares
+# OPEE — o futuro da escola começa contigo
 
-Site estático em português (Portugal), com a logo enviada, apresentação do projeto, registo, início de sessão, reposição de palavra-passe e área de membro. A área de membro e o saldo são demonstrativos para o trabalho escolar; o site não reconhece latas nem movimenta dinheiro.
+Site da Organização de Preservação de Espaços Verdes Escolares, com visual responsivo, logótipo fornecido e os slogans **“Escola limpa OPEE de ti”** e **“O futuro da escola começa contigo”**.
 
-## Ativar cadastro e login reais
+O site inclui navegação por Início, Missão, Como funciona, Impacto, Dúvidas e A minha conta, além de uma área de membro protegida por login. A área de membro e o saldo são demonstrativos: o site não reconhece latas, não está ligado a cartões escolares e não movimenta dinheiro.
 
-O site usa o Supabase Auth. Sem credenciais, os formulários ficam bloqueados e explicam o que falta configurar. Para ativar:
+## Cadastro e login reais
+
+O site está preparado para Supabase Auth. Sem credenciais, os formulários mostram que a configuração está pendente. Para ativar o registo, início de sessão e reposição de palavra-passe:
 
 1. Cria um projeto no Supabase e abre **Authentication → Providers → Email**.
-2. Copia a **Project URL** e a **publishable/anon key** das definições da API do projeto.
-3. Em `app.js`, preenche `supabaseUrl` e `supabaseAnonKey` no objeto `OPEE_CONFIG`.
-4. Em **Authentication → URL Configuration**, acrescenta o endereço publicado em **Site URL** e **Redirect URLs** (e o endereço local usado para desenvolvimento).
-5. Publica os ficheiros. O Supabase pode exigir confirmação do email antes do primeiro acesso, conforme as definições do projeto.
+2. Copia a **Project URL** e a chave **publishable/anon** nas definições da API.
+3. Preenche `supabaseUrl` e `supabaseAnonKey` no objeto `OPEE_CONFIG` em `app.js`.
+4. Em **Authentication → URL Configuration**, acrescenta o endereço publicado em **Site URL** e **Redirect URLs**.
+5. O Supabase pode exigir confirmação do email antes do primeiro acesso, conforme as definições do projeto.
 
-A chave pública anon/publishable foi concebida para estar no frontend, mas configura as regras de segurança (RLS) antes de adicionares dados pessoais. **Nunca** coloques uma `service_role`/secret key no site.
+A chave publishable/anon pode estar no frontend, mas configura as regras de segurança antes de adicionares dados pessoais. **Nunca** coloques uma chave `service_role`/secret no site.
 
 ## Publicar no GitHub Pages
 
-1. Cria um repositório no GitHub e envia o conteúdo desta pasta para a raiz do repositório.
-2. No repositório, abre **Settings → Pages**.
-3. Escolhe **Deploy from a branch**, seleciona `main` e `/ (root)`, e guarda.
-4. Depois de a página estar publicada, adiciona o respetivo endereço à lista de redirecionamentos permitidos do Supabase.
+O código fonte está no repositório público [ylitch288-spec/OPEE](https://github.com/ylitch288-spec/OPEE). Para publicar o site:
+
+1. Abre **Settings → Pages** no repositório.
+2. Em **Build and deployment**, escolhe **Deploy from a branch**.
+3. Escolhe `main` e `/ (root)`, e guarda.
+4. Quando o endereço estiver ativo, acrescenta-o aos redirecionamentos permitidos do Supabase.
 
 O GitHub Pages publica ficheiros estáticos. O cadastro de email é prestado pelo Supabase, não pelo GitHub Pages.
 
 ## Ficheiros
 
-- `index.html` — estrutura e conteúdo do site.
+- `index.html` — secções e conteúdo do site.
 - `styles.css` — estilos responsivos nas cores da logo.
-- `app.js` — autenticação Supabase e área de membro.
+- `app.js` — navegação, formulário e autenticação Supabase.
 - `assets/logo-opee.png` — logo fornecida.
-
